@@ -137,7 +137,7 @@ else if(currentProfile.role==='client'){await sb.auth.signOut();throw new Error(
 else{await sb.auth.signOut();throw new Error('This account does not have portal access.')}
 }
 $('loginForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase();$('loginBtn').disabled=true;msg('loginMsg','Sending your secure sign-in link…');try{
-const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error)throw error;
+const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.origin}});if(error)throw error;
 msg('loginMsg','Sign-in link sent. Open the email and tap the link on this device. Check Inbox, Spam and Promotions.');$('loginBtn').textContent='Resend sign-in link';
 }catch(e){msg('loginMsg','Could not send login code: '+(e.message||'Please try again.'))}finally{$('loginBtn').disabled=false}};
 async function loadEditors(){msg('dashMsg','Loading editor accounts…');$('editorList').innerHTML='';try{
