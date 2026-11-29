@@ -349,7 +349,7 @@ row.append(link,meta);target.append(row)
 async function uploadProjectMedia(projectId,files,statusTarget,subfolder=''){
 if(!window.tus?.Upload)throw new Error('Resumable uploader did not load. Refresh the portal and try again.');
 const {data:{session}}=await sb.auth.getSession();if(!session?.access_token)throw new Error('Please sign in again.');
-const apiKey=sessionStorage.getItem('av_key');if(!apiKey)throw new Error('Portal publishable key is missing. Reconnect the portal.');
+const apiKey=SUPABASE_PUBLIC_KEY;
 for(let i=0;i<files.length;i++){
 const file=files[i];if(file.size>524288000)throw new Error(file.name+' exceeds the 500 MB per-file limit.');
 if(!/^(image\/|video\/|application\/pdf|application\/zip|application\/x-zip-compressed|text\/plain)/i.test(file.type||''))throw new Error(file.name+' is not an allowed image, video, PDF, ZIP or text file.');
@@ -426,6 +426,6 @@ $('editorRefresh').onclick=loadEditorWorkspace;
 $('editorSignOutSide').onclick=()=>$('editorLogout').click();document.querySelectorAll('.side-link[data-editor-target]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.editorTarget)?.scrollIntoView({behavior:'smooth',block:'start'})});
 $('editorLogout').onclick=async()=>{await sb.auth.signOut();currentProfile=null;show('login');msg('loginMsg','Signed out.')};
 
-let u=sessionStorage.getItem('av_url'),k=sessionStorage.getItem('av_key');if(u&&k){connect(u,k);show('login')}
+
 })();
 </script></body></html>
