@@ -207,6 +207,9 @@ const count=document.createElement('div');count.className='small';count.textCont
 const actions=document.createElement('div');actions.className='actions';
 const historyBtn=document.createElement('button');historyBtn.className='secondary';historyBtn.textContent='View activity history';historyBtn.onclick=()=>loadProjectHistory(p.id,historyBox);
 actions.append(historyBtn);
+if(p.payment_status==='pending'&&p.status==='awaiting_payment'){
+const confirmPayment=document.createElement('button');confirmPayment.className='secondary';confirmPayment.textContent='Confirm client payment & open project';confirmPayment.onclick=async()=>{if(!confirm('Confirm that the client payment has actually cleared outside this portal? This will make the project visible to approved editors.'))return;confirmPayment.disabled=true;try{const result=await sb.rpc('admin_mark_project_paid',{p_project_id:p.id});if(result.error)throw result.error;msg('projectMsg',result.data||'Client payment confirmed.');await loadAdminProjects();await loadAdminMetrics()}catch(e){msg('projectMsg','Could not confirm payment: '+e.message);confirmPayment.disabled=false}};actions.append(confirmPayment);
+}
 if(['assigned','in_progress','review','revision'].includes(p.status)){
 const revise=document.createElement('button');revise.className='secondary';revise.textContent='Request revision';revise.onclick=()=>updateProjectStatus(p.id,'revision',revise);actions.append(revise);
 const done=document.createElement('button');done.textContent='Mark completed';done.onclick=()=>updateProjectStatus(p.id,'completed',done);actions.append(done);
