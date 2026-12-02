@@ -64,6 +64,78 @@ button.secondary{background:linear-gradient(135deg,#393023,#211b13);color:#f3e8d
 .file-list{display:grid;gap:9px;margin-top:11px}.file-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid #aebbd52b;background:#0b1019;border-radius:12px}.file-item a{color:var(--gold2);font-size:13px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.file-item a:hover{text-decoration:underline}.file-meta{font-size:11px;color:var(--muted);white-space:nowrap}
 .upload-progress{height:7px;background:#303b4d;border-radius:20px;overflow:hidden;margin-top:8px}.upload-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c6a15e,#f4e2b9);transition:width .15s}
 @media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell{grid-template-columns:1fr}.sidebar{position:relative;top:auto;min-height:0;display:flex;gap:6px;overflow:auto;padding:10px}.side-brand,.side-label,.nav-spacer{display:none}.side-link{width:auto;white-space:nowrap;flex:0 0 auto;margin:0}.analytics-grid{grid-template-columns:1fr}}@media(max-width:620px){body{padding:9px}.wrap{margin:8px auto 30px}.top{padding:14px;align-items:flex-start}.card{padding:15px;border-radius:17px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.actions button{min-width:100%}.file-item{align-items:flex-start;flex-direction:column}.dashboard-hero{padding:18px;align-items:flex-start;flex-direction:column}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:13px}.finance-grid{grid-template-columns:1fr}.sidebar{border-radius:14px}.side-link{font-size:11px;padding:9px 10px}}
+
+/* ARTE VERA ADVANCED SILVER SYSTEM — visual layer */
+:root{
+  --bg:#07090d;--panel:#11151c;--panel2:#181e27;--line:#303946;
+  --muted:#9ba6b5;--gold:#aeb9c8;--gold2:#edf2f8;--silver:#e7edf5;
+  --white:#f7f9fc;--green:#8ed5b0;--red:#f08e98;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,#dbe5f014 0,transparent 32%),
+    radial-gradient(ellipse at 92% 12%,#8b9bb411 0,transparent 30%),
+    linear-gradient(145deg,#07090d,#0d1118 54%,#07090d);
+  color:var(--white);
+}
+body:before{opacity:.13;background-image:linear-gradient(#dce5f208 1px,transparent 1px),linear-gradient(90deg,#dce5f208 1px,transparent 1px)}
+.sidebar{
+  background:linear-gradient(160deg,#0d1118,#121923);
+  border-color:#cbd5e122;box-shadow:0 22px 65px #000a;
+}
+.side-brand,.brand{color:#e6edf6}
+.side-label{color:#778496}
+.side-link{color:#c5cfdb}
+.side-link:hover,.side-link.active{
+  background:linear-gradient(100deg,#dce6f018,#dce6f006);
+  border-color:#cbd5e13a;color:#fff;
+}
+.dashboard-hero,.top{
+  background:linear-gradient(115deg,#171e28,#10151d 58%,#1b232e);
+  border-color:#d5deeb2b;box-shadow:0 20px 60px #0009,inset 0 1px #fff1;
+}
+.dashboard-hero h2,h1,h2{color:#edf2f8}
+h1{text-shadow:0 2px 24px #dce5f018}
+.card,.editor,.kpi,.stat,.finance-box,.message-box{
+  background:linear-gradient(145deg,#171e28f7,#10151bf7 58%,#0c1118f7);
+  border-color:#cbd5e126;box-shadow:0 18px 48px #0007,inset 0 1px #fff1;
+}
+.card:before{background:linear-gradient(90deg,transparent,#e5edf7a0,#aebdce,transparent)}
+.kpi strong,.stat strong{color:#edf3fa}
+.kpi span,.small,.muted{color:#9eabba}
+input,select,textarea{
+  background:#090d13;color:#f5f7fa;border-color:#3a4655;
+}
+input:focus,select:focus,textarea:focus{border-color:#c5d0de;box-shadow:0 0 0 3px #c5d0de20}
+input::placeholder,textarea::placeholder{color:#778496}
+label{color:#dce4ee}
+button{
+  background:linear-gradient(135deg,#f1f4f8,#aeb9c8);
+  border-color:#f4f7fb;color:#10151c;
+}
+button.secondary{
+  background:linear-gradient(135deg,#252e3a,#151c26);
+  color:#e8eef6;border-color:#657386;box-shadow:inset 0 1px #fff1;
+}
+button.danger{background:linear-gradient(135deg,#713b46,#43252e);color:#ffe9ec;border-color:#a75d69}
+.pill{
+  color:#e6edf6;border-color:#cbd5e16b;
+  background:linear-gradient(135deg,#dce6f018,#e2e8f008);
+}
+.empty{border-color:#465365;background:#0a0f1666;color:#a8b3c1}
+.file-item,.message-bubble{background:#0b1119;border-color:#334052}
+.file-item a{color:#e4edf8}
+.message-bubble .small{color:#9eabba}
+.upload-progress{background:#303b4d}
+.upload-progress span{background:linear-gradient(90deg,#9eacbd,#f2f5f9)}
+.stat:after{background:radial-gradient(circle,#dce5f01b,transparent 70%)}
+@media(max-width:900px){
+  .sidebar{background:#0c1119;border-color:#cbd5e126}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">ARTE VERA</div><h1>ADMIN WORKSPACE</h1><div class="small">Creative Talent · Production · Project Operations</div></div><span id="rolePill" class="pill">Admin</span></header>
