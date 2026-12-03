@@ -2,7 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arte Vera | Creative Operations Portal</title>
+<title>ARTE VERA Dashboard | Official Editor & Admin Portal</title>
+<meta name="description" content="Sign in to the official ARTE VERA Dashboard, the secure editor and admin portal for managing creative projects, editor applications, assignments and production operations.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://arte-vera-portal-editorsadmindashbo.vercel.app/">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARTE VERA">
+<meta property="og:title" content="ARTE VERA Dashboard | Official Editor & Admin Portal">
+<meta property="og:description" content="Official ARTE VERA secure portal for editor access, project applications, assignments and creative operations.">
+<meta property="og:url" content="https://arte-vera-portal-editorsadmindashbo.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ARTE VERA Dashboard | Official Editor & Admin Portal">
+<meta name="twitter:description" content="Official secure editor and admin portal for ARTE VERA.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ARTE VERA Dashboard",
+  "alternateName": "ARTE VERA Editor Portal",
+  "url": "https://arte-vera-portal-editorsadmindashbo.vercel.app/",
+  "description": "Official secure editor and admin portal for ARTE VERA creative project operations.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any"
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <style>
@@ -140,7 +164,7 @@ button.danger{background:linear-gradient(135deg,#713b46,#43252e);color:#ffe9ec;b
 <body><main class="wrap">
 <header class="top"><div><div class="brand">ARTE VERA</div><h1>ADMIN WORKSPACE</h1><div class="small">Creative Talent · Production · Project Operations</div></div><span id="rolePill" class="pill">Admin</span></header>
 
-<section id="login" class="card"><h2>Arte Vera portal sign in</h2><p class="muted small">Sign in with your registered email and password. Only approved Admins and Editors can enter the workspace.</p>
+<section id="login" class="card"><h2>Arte Vera portal sign in</h2><p class="muted small">Welcome to the official ARTE VERA Editor & Admin Portal. Sign in with your registered email and password to securely access project applications, assignments and creative operations. Only approved Admins and Editors can enter the workspace.</p>
 <form id="loginForm"><label>Email address</label><input id="email" type="email" required autocomplete="username" placeholder="you@example.com"><label>Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"><button id="loginBtn" style="width:100%;margin-top:15px">Sign in</button><button id="forgotPasswordBtn" type="button" class="secondary" style="width:100%;margin-top:9px">Forgot password?</button></form>
 <div id="loginMsg" class="msg"></div><details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">New editor? Apply for an Arte Vera account</summary><p class="small muted">Create your editor account. Your access will remain pending until an admin reviews and approves your application. Verify your email if confirmation is enabled.</p><form id="editorSignupForm"><label>Full name</label><input id="editorSignupName" required maxlength="100" autocomplete="name" placeholder="Your full name"><label>Email</label><input id="editorSignupEmail" type="email" required autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="editorSignupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button id="editorSignupBtn" style="width:100%;margin-top:12px">Create editor account</button></form><div class="row" style="margin-top:10px"><button id="resendEditorVerificationBtn" type="button" class="secondary">Resend verification email</button></div><div id="editorSignupMsg" class="msg"></div></details></section>
 
